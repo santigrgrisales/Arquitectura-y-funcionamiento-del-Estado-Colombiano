@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arquitectura y funcionamiento del Estado Colombiano</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#f4f6f9;
+        color:#222;
+        line-height:1.6;
+    }
+
+    header{
+        background:linear-gradient(135deg,#0d47a1,#1565c0);
+        color:white;
+        padding:50px 20px;
+        text-align:center;
+    }
+
+    header h1{
+        font-size:3rem;
+        margin-bottom:15px;
+    }
+
+    header p{
+        font-size:1.1rem;
+        max-width:900px;
+        margin:auto;
+    }
+
+    nav{
+        background:#08306b;
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:15px;
+        padding:15px;
+        position:sticky;
+        top:0;
+        z-index:1000;
+    }
+
+    nav a{
+        color:white;
+        text-decoration:none;
+        padding:10px 18px;
+        border-radius:10px;
+        transition:.3s;
+        background:#1565c0;
+        font-weight:bold;
+    }
+
+    nav a:hover{
+        background:#42a5f5;
+        transform:scale(1.05);
+    }
+
+    section{
+        padding:60px 8%;
+    }
+
+    .title{
+        font-size:2.2rem;
+        margin-bottom:30px;
+        color:#0d47a1;
+        text-align:center;
+    }
+
+    /* SECCIÓN INFORMACIÓN */
+
+    .info-container{
+        max-width:1100px;
+        margin:auto;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:30px;
+    }
+
+    .info-card{
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 5px 15px rgba(0,0,0,.08);
+        transition:.3s;
+    }
+
+    .info-card:hover{
+        transform:translateY(-5px);
+    }
+
+    .info-card h3{
+        color:#0d47a1;
+        margin-bottom:15px;
+        font-size:1.4rem;
+    }
+
+    .info-card p{
+        color:#444;
+        text-align:justify;
+    }
+
+    /* QUIZ */
+
+    .quiz-box{
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 5px 15px rgba(0,0,0,.1);
+        max-width:700px;
+        margin:auto;
+    }
+
+    .option{
+        background:#e3f2fd;
+        padding:15px;
+        margin:10px 0;
+        border-radius:10px;
+        cursor:pointer;
+        transition:.3s;
+    }
+
+    .option:hover{
+        background:#bbdefb;
+    }
+
+    .correct{
+        background:#81c784 !important;
+        color:white;
+    }
+
+    .wrong{
+        background:#e57373 !important;
+        color:white;
+    }
+
+    footer{
+        background:#08306b;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:40px;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Arquitectura y funcionamiento del Estado Colombiano</h1>
+
+    <p>
+        Plataforma interactiva para comprender la organización democrática,
+        la estructura del Estado y la Rama Legislativa según la Constitución Política de Colombia de 1991.
+    </p>
+</header>
+
+<nav>
+    <a href="mapa.html">Mapa del Estado</a>
+    <a href="simulador.html">Creación de Leyes</a>
+    <a href="timeline.html">Línea del tiempo</a>
+    <a href="#quiz">Quiz Constitucional</a>
+</nav>
+
+<!-- INFORMACIÓN -->
+<section id="informacion">
+
+    <h2 class="title">¿Qué es el Estado Colombiano?</h2>
+
+    <div class="info-container">
+
+        <div class="info-card">
+            <h3>Constitución Política de 1991</h3>
+
+            <p>
+                La Constitución Política de Colombia de 1991 es la norma más importante del país.
+                En ella se establecen los derechos fundamentales, la organización del Estado,
+                los principios democráticos y la forma en que funcionan las instituciones públicas.
+                Esta constitución fortaleció la participación ciudadana, la protección de los derechos humanos
+                y la división de poderes.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Organización del Estado</h3>
+
+            <p>
+                El Estado colombiano se organiza en diferentes ramas del poder público:
+                la Rama Ejecutiva, encargada de gobernar; la Rama Legislativa, encargada de crear las leyes;
+                y la Rama Judicial, responsable de administrar justicia.
+                Además, existen organismos autónomos y de control que garantizan
+                el equilibrio democrático y la protección de la Constitución.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Participación Democrática</h3>
+
+            <p>
+                La Constitución de 1991 promueve la participación activa de los ciudadanos
+                mediante mecanismos democráticos como el voto, el referendo,
+                la consulta popular y la acción de tutela.
+                Gracias a estos mecanismos, las personas pueden defender sus derechos
+                y participar en las decisiones que afectan al país.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+
+    <h2 class="title">Quiz Constitucional</h2>
+
+    <div class="quiz-box">
+
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <h4 id="score"></h4>
+
+    </div>
+
+</section>
+
+<footer>
+    Plataforma Educativa Interactiva - Constitución Política de Colombia de 1991
+</footer>
+
+<script>
+
+    // QUIZ
+
+    const preguntas = [
+        {
+            pregunta:"¿Cuál es la función principal del Congreso?",
+            respuestas:[
+                "Administrar justicia",
+                "Crear leyes",
+                "Dirigir elecciones"
+            ],
+            correcta:1
+        },
+
+        {
+            pregunta:"¿Quién sanciona las leyes en Colombia?",
+            respuestas:[
+                "El Presidente",
+                "La Corte Suprema",
+                "La Contraloría"
+            ],
+            correcta:0
+        },
+
+        {
+            pregunta:"¿Qué organismo protege la Constitución?",
+            respuestas:[
+                "La Cámara",
+                "La Registraduría",
+                "La Corte Constitucional"
+            ],
+            correcta:2
+        }
+    ];
+
+    let indice = 0;
+    let puntaje = 0;
+
+    const question = document.getElementById("question");
+    const answers = document.getElementById("answers");
+    const score = document.getElementById("score");
+
+    function cargarPregunta(){
+
+        if(indice >= preguntas.length){
+
+            question.innerHTML = "¡Quiz terminado!";
+            answers.innerHTML = "";
+            score.innerHTML = "Puntaje final: " + puntaje + "/" + preguntas.length;
+
+            return;
+        }
+
+        let actual = preguntas[indice];
+
+        question.innerHTML = actual.pregunta;
+        answers.innerHTML = "";
+
+        actual.respuestas.forEach((respuesta, i)=>{
+
+            let div = document.createElement("div");
+
+            div.classList.add("option");
+            div.innerHTML = respuesta;
+
+            div.onclick = ()=> verificar(div, i);
+
+            answers.appendChild(div);
+
+        });
+
+    }
+
+    function verificar(elemento, seleccion){
+
+        let correcta = preguntas[indice].correcta;
+
+        let opciones = document.querySelectorAll(".option");
+
+        opciones.forEach(op => op.style.pointerEvents = "none");
+
+        if(seleccion === correcta){
+
+            elemento.classList.add("correct");
+            puntaje++;
+
+        }else{
+
+            elemento.classList.add("wrong");
+            opciones[correcta].classList.add("correct");
+
+        }
+
+        setTimeout(()=>{
+
+            indice++;
+            cargarPregunta();
+
+        },1500);
+    }
+
+    cargarPregunta();
+
+</script>
+
+</body>
+</html>

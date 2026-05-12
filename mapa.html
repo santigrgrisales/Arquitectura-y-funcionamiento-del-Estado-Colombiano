@@ -1,0 +1,437 @@
+<!-- ========================= -->
+<!-- MAPA INTERACTIVO DEL ESTADO -->
+<!-- ========================= -->
+
+<section id="mapa-estado">
+
+    <div class="sidebar-left">
+        <a href="index.html" class="back-btn">⬅ Volver al Inicio</a>
+
+        <h1>MAPA INTERACTIVO<br>DEL ESTADO</h1>
+
+        <p>
+            Explora cómo se organiza el Estado colombiano y cómo interactúan
+            sus instituciones para garantizar la democracia y los derechos ciudadanos.
+        </p>
+
+        <div class="panel-info">
+            <h3>¿Cómo usar?</h3>
+            <p>
+                Pasa el cursor sobre cada institución o haz clic para explorar
+                sus funciones y relaciones.
+            </p>
+        </div>
+
+        <div class="convenciones">
+
+            <h3>Convenciones</h3>
+
+            <div class="legend">
+                <span class="dot blue"></span>
+                <p>Ramas del Poder</p>
+            </div>
+
+            <div class="legend">
+                <span class="dot green"></span>
+                <p>Órganos de Control</p>
+            </div>
+
+            <div class="legend">
+                <span class="dot purple"></span>
+                <p>Organización Electoral</p>
+            </div>
+
+            <div class="legend">
+                <span class="dot orange"></span>
+                <p>Participación Ciudadana</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAPA CENTRAL -->
+    <div class="map-container">
+
+        <div class="center-circle">
+            <h2>CIUDADANÍA</h2>
+            <p>Centro de la democracia</p>
+        </div>
+
+        <!-- LEGISLATIVA -->
+        <div class="node legislativa"
+             onclick="showInfo(
+                'Rama Legislativa',
+                'El Congreso de la República crea las leyes, ejerce control político y reforma la Constitución.',
+                ['Crear leyes','Control político','Reformas constitucionales']
+             )">
+
+            <div class="icon">🏛️</div>
+            <h3>RAMA<br>LEGISLATIVA</h3>
+
+        </div>
+
+        <!-- EJECUTIVA -->
+        <div class="node ejecutiva"
+             onclick="showInfo(
+                'Rama Ejecutiva',
+                'Encabezada por el Presidente. Ejecuta las leyes y administra el Estado.',
+                ['Administrar el Estado','Ejecutar leyes','Dirigir políticas públicas']
+             )">
+
+            <div class="icon">⚖️</div>
+            <h3>RAMA<br>EJECUTIVA</h3>
+
+        </div>
+
+        <!-- JUDICIAL -->
+        <div class="node judicial"
+             onclick="showInfo(
+                'Rama Judicial',
+                'Administra justicia y protege el cumplimiento de la Constitución.',
+                ['Administrar justicia','Resolver conflictos','Garantizar derechos']
+             )">
+
+            <div class="icon">👨‍⚖️</div>
+            <h3>RAMA<br>JUDICIAL</h3>
+
+        </div>
+
+        <!-- CONTROL -->
+        <div class="node control"
+             onclick="showInfo(
+                'Órganos de Control',
+                'Vigilan la conducta de funcionarios y el uso de recursos públicos.',
+                ['Control fiscal','Protección de derechos','Vigilancia disciplinaria']
+             )">
+
+            <div class="icon">🛡️</div>
+            <h3>ÓRGANOS<br>DE CONTROL</h3>
+
+        </div>
+
+        <!-- ELECTORAL -->
+        <div class="node electoral"
+             onclick="showInfo(
+                'Organización Electoral',
+                'Garantiza elecciones transparentes y participación democrática.',
+                ['Elecciones','Registro ciudadano','Garantías democráticas']
+             )">
+
+            <div class="icon">🗳️</div>
+            <h3>ORGANIZACIÓN<br>ELECTORAL</h3>
+
+        </div>
+
+        <!-- PARTICIPACION -->
+        <div class="node participacion"
+             onclick="showInfo(
+                'Participación Ciudadana',
+                'Los ciudadanos intervienen en las decisiones del Estado.',
+                ['Voto','Referendos','Consultas populares']
+             )">
+
+            <div class="icon">👥</div>
+            <h3>PARTICIPACIÓN<br>CIUDADANA</h3>
+
+        </div>
+
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="info-panel">
+
+        <h2 id="info-title">Rama Legislativa</h2>
+
+        <p id="info-description">
+            El Congreso de la República crea leyes y ejerce control político.
+        </p>
+
+        <div class="functions">
+
+            <h3>Funciones principales</h3>
+
+            <ul id="info-functions">
+                <li>Crear leyes</li>
+                <li>Control político</li>
+                <li>Reformar la Constitución</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 50px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+body{
+    margin:0;
+    background:#03152d;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+}
+
+#mapa-estado{
+    min-height:100vh;
+    display:flex;
+    color:white;
+}
+
+/* SIDEBAR */
+
+.sidebar-left{
+    width:22%;
+    background:#07204b;
+    padding:40px 30px;
+}
+
+.sidebar-left h1{
+    font-size:3rem;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.sidebar-left p{
+    color:#d7e3ff;
+    line-height:1.7;
+}
+
+.panel-info,
+.convenciones{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:20px;
+    margin-top:30px;
+}
+
+.legend{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+}
+
+.dot{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+}
+
+.blue{background:#2e86ff;}
+.green{background:#56d364;}
+.purple{background:#bb6cff;}
+.orange{background:#ff9f1a;}
+
+/* MAPA */
+
+.map-container{
+    position:relative;
+    width:56%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.map-container::before{
+    content:'';
+    position:absolute;
+    width:900px;
+    height:900px;
+    border:2px dashed rgba(255,255,255,0.08);
+    border-radius:50%;
+}
+
+.center-circle{
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:white;
+    color:#07204b;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:2;
+    box-shadow:0 0 40px rgba(255,255,255,0.2);
+}
+
+.center-circle h2{
+    font-size:2rem;
+}
+
+/* NODOS */
+
+.node{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 0 30px rgba(255,255,255,0.15);
+}
+
+.node:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 50px rgba(255,255,255,0.4);
+}
+
+.node .icon{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+.node h3{
+    font-size:1.1rem;
+    line-height:1.4;
+}
+
+/* POSICIONES */
+
+.legislativa{
+    top:18%;
+    left:12%;
+    background:linear-gradient(145deg,#1f6fff,#0047b3);
+}
+
+.ejecutiva{
+    top:8%;
+    background:linear-gradient(145deg,#3d8bff,#005eff);
+}
+
+.judicial{
+    top:18%;
+    right:12%;
+    background:linear-gradient(145deg,#4d8cff,#0066ff);
+}
+
+.control{
+    bottom:18%;
+    right:15%;
+    background:linear-gradient(145deg,#46c96f,#198754);
+}
+
+.electoral{
+    bottom:18%;
+    left:15%;
+    background:linear-gradient(145deg,#b86cff,#7b2fff);
+}
+
+.participacion{
+    bottom:5%;
+    background:linear-gradient(145deg,#ffb347,#ff8c00);
+}
+
+/* PANEL DERECHO */
+
+.info-panel{
+    width:22%;
+    background:#07204b;
+    padding:40px 30px;
+    border-left:1px solid rgba(255,255,255,0.08);
+}
+
+.info-panel h2{
+    font-size:2.2rem;
+    margin-bottom:20px;
+}
+
+.info-panel p{
+    line-height:1.7;
+    color:#d7e3ff;
+}
+
+.functions{
+    margin-top:30px;
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:20px;
+}
+
+.functions ul{
+    padding-left:20px;
+}
+
+.functions li{
+    margin:15px 0;
+    color:#d7e3ff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    #mapa-estado{
+        flex-direction:column;
+    }
+
+    .sidebar-left,
+    .map-container,
+    .info-panel{
+        width:100%;
+    }
+
+    .map-container{
+        min-height:900px;
+    }
+
+}
+
+</style>
+
+<script>
+
+function showInfo(title, description, functions){
+
+    document.getElementById("info-title").innerHTML = title;
+
+    document.getElementById("info-description").innerHTML = description;
+
+    let ul = document.getElementById("info-functions");
+
+    ul.innerHTML = "";
+
+    functions.forEach(func => {
+
+        let li = document.createElement("li");
+        li.innerHTML = func;
+
+        ul.appendChild(li);
+
+    });
+
+}
+
+</script>
